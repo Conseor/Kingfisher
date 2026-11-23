@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="KingFisher" width="100%">
+  <img src="assets/kingfisher-banner.svg" alt="KingFisher" width="100%">
 </p>
 
 # Kingfisher - The AI Avian Learning Agent
