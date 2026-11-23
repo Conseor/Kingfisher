@@ -8,12 +8,9 @@
 <clipPath id="t"><text font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace' font-size="16" xml:space="preserve"><tspan x="24" y="37.1" textLength="470.4" lengthAdjust="spacingAndGlyphs">  _  ___             _____ _     _               </tspan><tspan x="24" y="53.1" textLength="470.4" lengthAdjust="spacingAndGlyphs"> | |/ (_)_ __   __ _|  ___(_)___| |__   ___ _ __ </tspan><tspan x="24" y="69.1" textLength="470.4" lengthAdjust="spacingAndGlyphs"> | ' /| | '_ \ / _` | |_  | / __| '_ \ / _ \ '__|</tspan><tspan x="24" y="85.1" textLength="470.4" lengthAdjust="spacingAndGlyphs"> | . \| | | | | (_| |  _| | \__ \ | | |  __/ |   </tspan><tspan x="24" y="101.1" textLength="470.4" lengthAdjust="spacingAndGlyphs"> |_|\_\_|_| |_|\__, |_|   |_|___/_| |_|\___|_|   </tspan><tspan x="24" y="117.1" textLength="470.4" lengthAdjust="spacingAndGlyphs">               |___/                             </tspan></text></clipPath>
 <clipPath id="r"><rect class="rv" x="0" y="0" width="519" height="144"/></clipPath>
 </defs>
-
 <g clip-path="url(#r)"><g clip-path="url(#t)">
 <rect class="fl" x="0" y="0" width="1557" height="144" fill="url(#gf)"/>
-
 </g></g>
-
 </svg>
 
 # Kingfisher - The AI Avian Learning Agent
