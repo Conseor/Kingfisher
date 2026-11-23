@@ -1,3 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="519" height="144" viewBox="0 0 519 144" role="img" aria-label="KingFisher">
+<title>KingFisher</title>
+<style>.fl{animation:fl 8s linear infinite}@keyframes fl{to{transform:translateX(-1038px)}}@media (prefers-reduced-motion:reduce){.rv,.sh,.fl{animation:none}.sh{opacity:0}}</style>
+<defs>
+<linearGradient id="g" gradientUnits="userSpaceOnUse" x1="24" y1="0" x2="494.4" y2="0"><stop offset="0.000" stop-color="#ff6b6b"/><stop offset="0.500" stop-color="#feca57"/><stop offset="1.000" stop-color="#ff9ff3"/></linearGradient>
+<linearGradient id="gf" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1557" y2="0"><stop offset="0.000" stop-color="#ff6b6b"/><stop offset="0.167" stop-color="#feca57"/><stop offset="0.333" stop-color="#ff9ff3"/><stop offset="0.500" stop-color="#feca57"/><stop offset="0.667" stop-color="#ff6b6b"/><stop offset="0.833" stop-color="#feca57"/><stop offset="1.000" stop-color="#ff9ff3"/></linearGradient>
+<linearGradient id="s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<clipPath id="t"><text font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace' font-size="16" xml:space="preserve"><tspan x="24" y="37.1" textLength="470.4" lengthAdjust="spacingAndGlyphs">  _  ___             _____ _     _               </tspan><tspan x="24" y="53.1" textLength="470.4" lengthAdjust="spacingAndGlyphs"> | |/ (_)_ __   __ _|  ___(_)___| |__   ___ _ __ </tspan><tspan x="24" y="69.1" textLength="470.4" lengthAdjust="spacingAndGlyphs"> | ' /| | '_ \ / _` | |_  | / __| '_ \ / _ \ '__|</tspan><tspan x="24" y="85.1" textLength="470.4" lengthAdjust="spacingAndGlyphs"> | . \| | | | | (_| |  _| | \__ \ | | |  __/ |   </tspan><tspan x="24" y="101.1" textLength="470.4" lengthAdjust="spacingAndGlyphs"> |_|\_\_|_| |_|\__, |_|   |_|___/_| |_|\___|_|   </tspan><tspan x="24" y="117.1" textLength="470.4" lengthAdjust="spacingAndGlyphs">               |___/                             </tspan></text></clipPath>
+<clipPath id="r"><rect class="rv" x="0" y="0" width="519" height="144"/></clipPath>
+</defs>
+
+<g clip-path="url(#r)"><g clip-path="url(#t)">
+<rect class="fl" x="0" y="0" width="1557" height="144" fill="url(#gf)"/>
+
+</g></g>
+
+</svg>
+
 # Kingfisher - The AI Avian Learning Agent
 
 Created by Laurel Markos (2026)
