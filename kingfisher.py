@@ -94,6 +94,23 @@ def get_bird_species_info(audio_file_path):
     # birdSpecies = predictions_onnx[0]['species']
     # return birdSpecies
 
+def process_user_request():
+    # Placeholder function to process user request
+    # Implement the actual logic here
+    pass
+
+def clean_up_resources():
+    # Placeholder function to clean up resources
+    # Implement the actual logic here
+    
+    # delete files submitted in the ./uploads directory
+    upload_dir = Path("./uploads")
+    if upload_dir.exists() and upload_dir.is_dir():
+        for file in upload_dir.iterdir():
+            if file.is_file():
+                file.unlink()  # Delete the file
+    pass
+
 def main():
     # client = genai.Client()
 
@@ -112,5 +129,6 @@ def main():
     print(f"Identified Bird Species\n\tScientific Name: {birdSpecies['scientific_name']}\n\tCommon Name: {birdSpecies['common_name']}\n\tConfidence: {predictedBirdInformation['confidence']}")
     imageUrl = get_bird_image(birdSpecies['scientific_name'])
     print_bird_image(imageUrl)
+
 if __name__ == "__main__":
     main()

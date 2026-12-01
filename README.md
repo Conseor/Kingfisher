@@ -74,7 +74,7 @@ We should allow for some method to save the information that we have gathered wi
 
 ## Program Flow and General Concept
 
-1. User imports an audio/video clip
+1. User imports an audio/video clip, as well as choosing the level of desired complexity
 2. Sanitize audio using tools
     - When sanitizing, ensure that the sanitized file is temporary.
     - Ensure that not all files are accepted.
@@ -86,3 +86,6 @@ We should allow for some method to save the information that we have gathered wi
     - Get images of all birds suspected to be in the Soundscape
     - Get a brief amount of information about each bird with a small breakdown
     - Ask the user if they wish for more information about a given species
+6. Clean Up
+    - Remove any uploaded audio files, keeping our server clean!
+    - On server termination, ensure that any connections which have been made are cleaned up (we will use tls, which should be automatically terminated)
