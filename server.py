@@ -1,20 +1,27 @@
-
-from pathlib import Path
 from flask import Flask, request, jsonify, send_from_directory
+from google import genai
+from google import genai
 from werkzeug.utils import secure_filename
+from pathlib import Path
+from uuid import uuid4
+import kingfisher
 
 app = Flask(__name__)
 
+# Project directories
 BASE_DIR = Path(__file__).resolve().parent
-UPLOAD_DIR = BASE_DIR / "uploads"
-MEDIA_DIR = BASE_DIR / "media"
+UPLOAD_FOLDER = BASE_DIR / "uploads"
+MEDIA_FOLDER = BASE_DIR / "media"
 
-UPLOAD_DIR.mkdir(exist_ok=True)
-MEDIA_DIR.mkdir(exist_ok=True)
+UPLOAD_FOLDER.mkdir(exist_ok=True)
+MEDIA_FOLDER.mkdir(exist_ok=True)
 
-app.config["MAX_CONTENT_LENGTH"] = 50 * 1024 * 1024  # 50 MB
+app.config["MAX_CONTENT_LENGTH"] = 50 * 1024 * 1024
+ALLOWED_EXTENSIONS = {".mp3", ".wav"}
 
-ALLOWED_EXTENSIONS = {"mp3", "wav"}
+# Demo conversation storage. This is cleared whenever Flask restarts.
+# Use SQLite or another database if conversations must survive restarts.
+conversations = {}
 
 
 @app.route("/")
@@ -22,37 +29,174 @@ def home():
     return send_from_directory(BASE_DIR, "kingfisher.html")
 
 
+@app.route("/media/<path:filename>")
+def serve_media(filename):
+    return send_from_directory(MEDIA_FOLDER, filename)
+
+
+def complexity_instruction(complexity):
+    instructions = {
+        "beginner": "Use simple language and explain basic concepts.",
+        "intermediate": "Give detailed educational explanations.",
+        "advanced": "Use scientific terminology and detailed ornithological context."
+    }
+    return instructions.get(complexity, instructions["intermediate"])
+
+
+def generate_followup_response(history, question, complexity, bird_context):
+    """
+    Connect your conversational language model here.
+
+    `history` contains the earlier user/assistant turns for this conversation.
+    `bird_context` contains the species identified from the uploaded recording.
+
+    The uploaded files do not currently include a conversational language-model
+    function, so this fallback is deliberately transparent rather than pretending
+    that an AI-generated answer has been produced.
+    """
+    if bird_context:
+        species = bird_context.get("common_name", "the identified bird")
+        scientific_name = bird_context.get("scientific_name", "")
+        species_label = f"{species} ({scientific_name})" if scientific_name else species
+
+
+        client = genai.Client()
+        rolePrompting = """  """
+
+        if not question:
+            interaction = client.interactions.create(
+                model="gemini-3.8-flash",
+                input=f"I am looking for information about the {species_label} bird species. Please provide a {complexity} description of its habitat, diet, behavior, and any interesting facts. Make it under 300 words. Please ensure that the information is accurate and well-researched.",
+            )
+        else:
+            interaction = client.interactions.create(
+                model="gemini-3.8-flash",
+                input=f"I am looking for information about the {species_label} bird species. Please provide a {complexity} description of its habitat, diet, behavior, and any interesting facts. Additionally, I have a follow-up question: {question}. Please ensure that the information is accurate and well-researched.",
+            )
+        return interaction.output_text
+
+
+        return (
+            f"I received your follow-up question: “{question}” "
+            f"We're discussing {species_label}. Your conversation history has been "
+            f"preserved, but a conversational language-model function is not yet "
+            f"connected to this Flask route. Add that model call in "
+            f"generate_followup_response() to have Kingfisher answer questions "
+            f"about the recording. Response detail: {complexity}."
+        )
+
+
+
+    return (
+        f"I received your message: “{question}” "
+        "Upload an MP3 or WAV recording first, or connect a conversational "
+        "language model in generate_followup_response() to enable general questions."
+    )
+
+
 @app.route("/api/chat", methods=["POST"])
 def chat():
-    if "audio" not in request.files:
-        return jsonify({"error": "No audio file supplied"}), 400
+    conversation_id = request.form.get("conversation_id", "").strip()
+    if not conversation_id:
+        return jsonify({"error": "Missing conversation_id"}), 400
 
-    audio = request.files["audio"]
+    conversation = conversations.setdefault(
+        conversation_id,
+        {"history": [], "bird_context": None}
+    )
 
-    if not audio.filename:
-        return jsonify({"error": "No file selected"}), 400
+    message = request.form.get("message", "").strip()
+    audio = request.files.get("audio")
+    complexity = request.form.get("complexity", "intermediate")
+    instruction = complexity_instruction(complexity)
 
-    filename = secure_filename(audio.filename)
-    extension = filename.rsplit(".", 1)[-1].lower() if "." in filename else ""
+    if audio and audio.filename:
+        extension = Path(audio.filename).suffix.lower()
+        if extension not in ALLOWED_EXTENSIONS:
+            return jsonify({"error": "Only MP3 and WAV files are supported"}), 400
 
-    if extension not in ALLOWED_EXTENSIONS:
-        return jsonify({"error": "Only MP3 and WAV files are supported"}), 400
+        # Use a unique filename so two uploads with the same name do not overwrite.
+        safe_name = secure_filename(audio.filename) or f"recording{extension}"
+        filename = f"{uuid4().hex}_{safe_name}"
+        save_path = UPLOAD_FOLDER / filename
+        audio.save(save_path)
 
-    # Save uploaded audio locally.
-    audio_path = UPLOAD_DIR / filename
-    audio.save(audio_path)
+        try:
+            predicted_bird_information = kingfisher.get_bird_species_info(save_path)
+            bird_species = kingfisher.scientific_and_common_name(
+                predicted_bird_information["species_name"]
+            )
+            image_url = kingfisher.get_bird_image(
+                bird_species["scientific_name"]
+            )
+        except Exception as exc:
+            app.logger.exception("Bird identification failed")
+            return jsonify({"error": f"Could not analyze the audio: {exc}"}), 500
 
-    # Demonstration response.
-    # Replace this section with your audio analysis pipeline.
-    return jsonify({
-        "text": (
-            "Thank you for your recording! Your audio was successfully "
-            "received by Kingfisher. Actual bird identification and "
-            "audio analysis will be added to the backend."
+        conversation["bird_context"] = {
+            "common_name": bird_species.get("common_name", "Unknown bird"),
+            "scientific_name": bird_species.get("scientific_name", "")
+        }
+
+        response_text = (
+            f"The recording was identified as "
+            f"{conversation['bird_context']['common_name']} "
+            f"({conversation['bird_context']['scientific_name']}). "
+            f"You can now ask me follow-up questions about this recording."
         )
+
+        if message:
+            conversation["history"].append({"role": "user", "content": message})
+
+        conversation["history"].append({
+            "role": "user",
+            "content": f"[Uploaded audio recording: {filename}]"
+        })
+        conversation["history"].append({
+            "role": "assistant",
+            "content": response_text
+        })
+
+        return jsonify({
+            "text": response_text,
+            "audio_url": None,
+            "images": [image_url] if image_url else [],
+            "conversation_id": conversation_id
+        })
+
+    if not message:
+        return jsonify({"error": "Send a text message or an MP3/WAV audio file"}), 400
+
+    conversation["history"].append({"role": "user", "content": message})
+
+    response_text = generate_followup_response(
+        history=conversation["history"],
+        question=message,
+        complexity=complexity,
+        bird_context=conversation["bird_context"]
+    )
+
+    conversation["history"].append({
+        "role": "assistant",
+        "content": response_text
+    })
+
+    return jsonify({
+        "text": response_text,
+        "audio_url": None,
+        "images": [],
+        "conversation_id": conversation_id
     })
 
 
 if __name__ == "__main__":
-    print("Kingfisher is running at http://localhost:8000")
-    app.run(host="127.0.0.1", port=8000, debug=False)
+    # For local HTTPS. Replace the certificate paths if yours are elsewhere.
+    app.run(
+        host="0.0.0.0",
+        port=8000,
+        debug=False,
+        ssl_context=(
+            str(BASE_DIR / "localhost.crt"),
+            str(BASE_DIR / "localhost.key")
+        )
+    )

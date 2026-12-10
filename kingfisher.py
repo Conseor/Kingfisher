@@ -61,7 +61,7 @@ def get_bird_image(species_name):
             print(f"Species: {species}")
             print(f"Medium: {medium_url}")
             print(f"Original: {original_url}\n")
-            return medium_url  # Return the original URL of the first image found
+            return original_url  # Return the original URL of the first image found
 
 def print_bird_image(url):
     # Display directly from a URL
@@ -76,7 +76,8 @@ def get_bird_audio(species_name):
 
 # Returns info gathered from BirdNET breakdown of audio through a dataframe (here, the most likely species iloc is returned)
 def get_bird_species_info(audio_file_path):
-    audio_clip = sanitize_input(audio_file_path)
+    # audio_clip = sanitize_input(audio_file_path)
+    audio_clip = audio_file_path  # Assuming the file is already sanitized and valid
 
     # base install
     model_onnx = birdnet.load("acoustic", "3.0", "onnx")
@@ -110,6 +111,18 @@ def clean_up_resources():
             if file.is_file():
                 file.unlink()  # Delete the file
     pass
+
+def call_gemini_api(species_name, additional_info):
+    # Placeholder function to call Gemini API
+    # Implement the actual API call here
+    client = genai.Client()
+
+    rolePrompting = """  """
+    interaction = client.interactions.create(
+        model="gemini-3.8-flash",
+        input=f"Hello! Please say Hi back so that I know I have successfully connected to the Gemini API. Then, please provide a detailed description of the {species_name} bird species, including its habitat, diet, behavior, and any interesting facts. Please ensure that the information is accurate and well-researched. Additional information: {additional_info}",
+    )
+    return interaction.output_text
 
 def main():
     # client = genai.Client()

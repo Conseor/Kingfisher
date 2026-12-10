@@ -2,6 +2,10 @@
 sounds/
 uploads/
 media/
+*.key
+*_og.*
+*_backup.*
+*_backup*.*
 
 # Byte-compiled / optimized / DLL files
 __pycache__/

@@ -297,7 +297,7 @@
         font-family: inherit;
         font-size: 12px;
         cursor: pointer;
-    }nimation-delay: .15s; }
+    }animation-delay: .15s; }
     .typing span:nth-child(3) { animation-delay: .3s; }
     @keyframes pulse { 0%, 60%, 100% { opacity: .35; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-3px); } }
 
@@ -415,7 +415,28 @@
     } */
     }
     #audioFile { display: none; }
+
     .composer-main { flex: 1; min-width: 0; }
+    .message-input {
+      display: block;
+      width: 100%;
+      min-height: 42px;
+      max-height: 150px;
+      resize: vertical;
+      padding: 10px 2px;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .message-input::placeholder { color: #87948e; }
+    .composer-prompt { color: #87948e; font-size: 12px; margin-bottom: 2px; }
+    .composer { align-items: flex-end; }
+    .composer-main { padding: 0 4px; }
+
     .composer-prompt { color: #87948e; font-size: 13px; }
     .selected-file {
       display: none;
@@ -500,6 +521,124 @@
       border-color: #91b99a;
     }
 
+    /* .response-image {
+      display: block;
+      width: 100%;
+      max-width: 420px;
+      max-height: 320px;
+      object-fit: contain;
+      border-radius: 12px;
+      margin: 12px 0;
+      border: 1px solid #3c5745;
+      background: #20372c;
+    } */
+
+
+    .response-image {
+        display: block;
+
+        /* Let the image determine its natural dimensions */
+        width: auto;
+        height: auto;
+
+        /* Prevent it from exceeding the chat bubble */
+        max-width: 100%;
+        max-height: 320px;
+
+        /* Preserve the original image proportions */
+        object-fit: contain;
+
+        border-radius: 12px;
+        margin: 12px 0;
+
+        border: 1px solid #3c5745;
+    }
+
+
+    /* Formatted Markdown returned by Kingfisher */
+    .bot .bubble .markdown-body > :first-child { margin-top: 0; }
+    .bot .bubble .markdown-body > :last-child { margin-bottom: 0; }
+    .bot .bubble .markdown-body h1,
+    .bot .bubble .markdown-body h2,
+    .bot .bubble .markdown-body h3,
+    .bot .bubble .markdown-body h4 {
+      color: var(--deep);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.3;
+      margin: 15px 0 7px;
+    }
+    .bot .bubble .markdown-body h1 { font-size: 21px; }
+    .bot .bubble .markdown-body h2 { font-size: 18px; }
+    .bot .bubble .markdown-body h3 { font-size: 16px; }
+    .bot .bubble .markdown-body h4 { font-size: 14px; }
+    .bot .bubble .markdown-body p { margin: 8px 0; }
+    .bot .bubble .markdown-body ul,
+    .bot .bubble .markdown-body ol {
+      margin: 8px 0;
+      padding-left: 24px;
+    }
+    .bot .bubble .markdown-body li { margin: 4px 0; }
+    .bot .bubble .markdown-body strong { color: #244c42; font-weight: 750; }
+    .bot .bubble .markdown-body em { color: #49665b; }
+    .bot .bubble .markdown-body a { color: #2f7770; text-decoration: underline; }
+    .bot .bubble .markdown-body code {
+      padding: 2px 5px;
+      border-radius: 5px;
+      background: #edf3ee;
+      color: #254b40;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .92em;
+      overflow-wrap: anywhere;
+    }
+    .bot .bubble .markdown-body pre {
+      max-width: 100%;
+      margin: 10px 0;
+      padding: 12px;
+      overflow-x: auto;
+      border: 1px solid #e1e8e1;
+      border-radius: 9px;
+      background: #f1f5f0;
+      line-height: 1.5;
+    }
+    .bot .bubble .markdown-body pre code {
+      padding: 0;
+      background: transparent;
+      color: #263d35;
+      overflow-wrap: normal;
+      white-space: pre;
+    }
+    .bot .bubble .markdown-body blockquote {
+      margin: 10px 0;
+      padding: 3px 0 3px 12px;
+      border-left: 3px solid #9db9a5;
+      color: #5d7067;
+    }
+    .bot .bubble .markdown-body table {
+      display: block;
+      max-width: 100%;
+      margin: 10px 0;
+      overflow-x: auto;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .bot .bubble .markdown-body th,
+    .bot .bubble .markdown-body td {
+      padding: 7px 9px;
+      border: 1px solid #dce6dd;
+      text-align: left;
+      vertical-align: top;
+    }
+    .bot .bubble .markdown-body th {
+      background: #edf3ee;
+      color: var(--deep);
+      font-weight: 700;
+    }
+    .bot .bubble .markdown-body hr {
+      margin: 14px 0;
+      border: 0;
+      border-top: 1px solid #e1e8e1;
+    }
+
     @media (max-width: 620px) {
       .app-shell { height: 100vh; min-height: 520px; padding: 0; }
       .app { border: 0; border-radius: 0; }
@@ -559,18 +698,18 @@
 
       <footer class="composer-wrap">
         <form class="composer" id="uploadForm">
-          <!-- <div class="complexity-selector">
-            <label for="complexity">Response complexity:</label>
-            <select id="complexity" name="complexity">
-              <option value="beginner">Beginner</option>
-              <option value="intermediate" selected>Intermediate</option>
-              <option value="advanced">Advanced</option>
-            </select>
-          </div> -->
           <label class="file-button" for="audioFile" title="Choose an audio file" aria-label="Choose an audio file">＋</label>
           <input id="audioFile" name="audio" type="file" accept=".mp3,.wav,audio/mpeg,audio/wav,audio/x-wav">
           <div class="composer-main">
-            <div class="composer-prompt" id="composerPrompt">Attach an audio clip to start a conversation…</div>
+            <div class="composer-prompt" id="composerPrompt"></div>
+            <label class="sr-only" for="messageInput">Message to Kingfisher</label>
+            <textarea
+              class="message-input"
+              id="messageInput"
+              name="message"
+              rows="1"
+              placeholder="Upload an audio clip or ask Kingfisher a follow up question…"
+            ></textarea>
             <div class="selected-file" id="selectedFile">
               <span aria-hidden="true">♫</span>
               <span class="selected-file-name" id="selectedFileName"></span>
@@ -578,14 +717,17 @@
             </div>
           </div>
           <button class="send-button" id="sendButton" type="submit" disabled>
-            <span class="send-label">Send audio</span><span class="send-icon" aria-hidden="true">➤</span>
+            <span class="send-label">Send</span><span class="send-icon" aria-hidden="true">➤</span>
           </button>
         </form>
-        <p class="hint" id="hint">MP3 or WAV · Your recording is sent to the configured backend for processing.</p>
+        <p class="hint" id="hint">MP3 or WAV · You can also type follow-up questions.</p>
       </footer>
     </section>
   </main>
 
+  <!-- Markdown parser and HTML sanitizer used for agent responses. -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.5.1/dist/purify.min.js"></script>
   <script>
     // Configure this path to match the endpoint exposed by your backend.
     // The frontend sends multipart/form-data with the audio file under the key "audio".
@@ -604,6 +746,26 @@
     let currentFile = null;
     let isSending = false;
 
+    // Keep one conversation ID for this browser tab, including page reloads.
+    let conversationId = sessionStorage.getItem("kingfisherConversationId");
+    if (!conversationId) {
+      conversationId = (crypto.randomUUID)
+        ? crypto.randomUUID()
+        : `conversation-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+      sessionStorage.setItem("kingfisherConversationId", conversationId);
+    }
+
+    const messageInput = document.getElementById("messageInput");
+
+    function updateSendButton() {
+      const hasText = messageInput.value.trim().length > 0;
+      sendButton.disabled = isSending || (!currentFile && !hasText);
+      sendButton.querySelector(".send-label").textContent =
+        isSending ? "Sending…" : "Send";
+    }
+
+    messageInput.addEventListener("input", updateSendButton);
+
     fileInput.addEventListener("change", () => {
       const file = fileInput.files && fileInput.files[0];
       if (!file) return clearSelection();
@@ -618,10 +780,10 @@
       currentFile = file;
       selectedFileName.textContent = file.name;
       selectedFile.classList.add("visible");
-      composerPrompt.textContent = "Audio clip selected";
-      sendButton.disabled = false;
+      composerPrompt.textContent = "Audio clip selected — add a question if you'd like";
       hint.textContent = `${formatBytes(file.size)} · Ready to send`;
       hint.classList.remove("error-note");
+      updateSendButton();
     });
 
     removeFileButton.addEventListener("click", clearSelection);
@@ -631,45 +793,54 @@
       fileInput.value = "";
       selectedFile.classList.remove("visible");
       selectedFileName.textContent = "";
-      composerPrompt.textContent = "Attach an audio clip to start a conversation…";
-      sendButton.disabled = true;
-      hint.textContent = "MP3 or WAV · Your recording is sent to the configured backend for processing.";
+      composerPrompt.textContent = "";
+      hint.textContent = "MP3 or WAV · You can also type follow-up questions.";
       hint.classList.remove("error-note");
+      updateSendButton();
     }
 
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
-      if (!currentFile || isSending) return;
+      if (isSending) return;
 
+      const messageText = messageInput.value.trim();
       const file = currentFile;
-      addUserAudioMessage(file);
+
+      if (!messageText && !file) return;
+
+      // Add the user's message(s) to the visible conversation before sending.
+      if (messageText) addUserTextMessage(messageText);
+      if (file) addUserAudioMessage(file);
+
+      messageInput.value = "";
       clearSelection();
       setSending(true);
       const typingMessage = addTypingMessage();
 
       try {
         const body = new FormData();
-        body.append("audio", file, file.name);
+        body.append("conversation_id", conversationId);
+        body.append("message", messageText);
+        body.append("complexity", document.getElementById("complexity").value);
+
+        if (file) body.append("audio", file, file.name);
 
         const response = await fetch(API_ENDPOINT, {
           method: "POST",
           body
         });
 
+        const data = await response.json().catch(() => ({}));
         if (!response.ok) {
-          const detail = await response.text().catch(() => "");
-          throw new Error(detail || `The server returned ${response.status}.`);
+          throw new Error(data.error || `The server returned ${response.status}.`);
         }
 
-        const data = await response.json();
         typingMessage.remove();
         renderBotResponse(data);
       } catch (error) {
         typingMessage.remove();
-        addBotMessage(
-          `I couldn't reach the backend or process that recording. ${error.message} Please check that your backend is running and that API_ENDPOINT is correct.`
-        );
-        showError("Unable to process audio. Check the backend connection.");
+        addBotMessage(`I couldn't process that message. ${error.message}`);
+        showError("Unable to send your message. Check the backend connection.");
       } finally {
         setSending(false);
       }
@@ -677,9 +848,18 @@
 
     function setSending(value) {
       isSending = value;
-      sendButton.disabled = value || !currentFile;
-      sendButton.querySelector(".send-label").textContent = value ? "Sending…" : "Send audio";
-      hint.textContent = value ? "Kingfisher is listening to your recording…" : "MP3 or WAV · Your recording is sent to the configured backend for processing.";
+      updateSendButton();
+      hint.textContent = value
+        ? "Kingfisher is thinking…"
+        : "MP3 or WAV · You can also type follow-up questions.";
+    }
+
+    function addUserTextMessage(text) {
+      const message = createMessage("user", "You");
+      const paragraph = document.createElement("p");
+      paragraph.textContent = text;
+      message.bubble.appendChild(paragraph);
+      appendMessage(message.element);
     }
 
     function addUserAudioMessage(file) {
@@ -726,7 +906,7 @@
       const message = createMessage("bot", "Kingfisher");
       const typing = document.createElement("div");
       typing.className = "typing";
-      typing.append("Listening", ...[0, 1, 2].map(() => {
+      typing.append("Thinking", ...[0, 1, 2].map(() => {
         const dot = document.createElement("span");
         return dot;
       }));
@@ -759,6 +939,27 @@
       return { element: article, bubble };
     }
 
+    function appendFormattedBotText(container, text) {
+      const formattedContent = document.createElement("div");
+      formattedContent.className = "markdown-body";
+
+      // If the CDN scripts are unavailable, display the response safely as plain text.
+      if (window.marked && typeof window.marked.parse === "function" && window.DOMPurify) {
+        const renderedMarkdown = window.marked.parse(text, { gfm: true });
+        const safeHtml = window.DOMPurify.sanitize(renderedMarkdown, {
+          USE_PROFILES: { html: true }
+        });
+        formattedContent.innerHTML = safeHtml;
+      } else {
+        const paragraph = document.createElement("p");
+        paragraph.textContent = text;
+        formattedContent.appendChild(paragraph);
+        console.warn("Markdown libraries did not load; displaying the response as plain text.");
+      }
+
+      container.appendChild(formattedContent);
+    }
+
     function renderBotResponse(data) {
       const message = createMessage("bot", "Kingfisher");
 
@@ -766,9 +967,7 @@
       // { text: "…", audio_url: "/media/answer.mp3",
       //   images: ["/media/bird.jpg"] }
       if (typeof data.text === "string" && data.text.trim()) {
-        const paragraph = document.createElement("p");
-        paragraph.textContent = data.text;
-        message.bubble.appendChild(paragraph);
+        appendFormattedBotText(message.bubble, data.text);
       }
 
       if (typeof data.audio_url === "string" && data.audio_url) {
@@ -780,15 +979,31 @@
         message.bubble.appendChild(audio);
       }
 
-      if (Array.isArray(data.images)) {
-        data.images.forEach((imageUrl) => {
-          if (typeof imageUrl !== "string" || !imageUrl) return;
-          const image = document.createElement("img");
-          image.src = imageUrl;
-          image.alt = "Image included in Kingfisher's response";
-          image.loading = "lazy";
-          message.bubble.appendChild(image);
-        });
+      // if (Array.isArray(data.images)) {
+      //   data.images.forEach((imageUrl) => {
+      //     if (typeof imageUrl !== "string" || !imageUrl) return;
+      //     const image = document.createElement("img");
+      //     image.src = imageUrl;
+      //     image.alt = "Image included in Kingfisher's response";
+      //     image.loading = "lazy";
+      //     message.bubble.appendChild(image);
+      //   });
+      // }
+
+      /// Testing Section
+      console.log("Full backend response:", data);
+      console.log("Images received:", data.images);
+
+      if (data.images && data.images.length > 0) {
+          data.images.forEach(imageUrl => {
+              const img = document.createElement("img");
+
+              img.src = imageUrl;
+              img.alt = "Bird identification image";
+              img.className = "response-image";
+
+              message.bubble.appendChild(img);
+          });
       }
 
       if (!message.bubble.hasChildNodes()) {
@@ -797,6 +1012,7 @@
         message.bubble.appendChild(paragraph);
       }
       appendMessage(message.element);
+
     }
 
     function appendMessage(element) {
